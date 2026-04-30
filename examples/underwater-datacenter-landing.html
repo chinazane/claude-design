@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Governmental Underwater Datacenters | Sovereign AI Infrastructure for Israel</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-ocean-deep: #0A2540;
+      --color-tech-blue: #2E7CF6;
+      --color-israeli: #0038B8;
+      --color-cyan: #00D4FF;
+      --color-text-dark: #1A1A1A;
+      --color-text-mid: #6B7280;
+      --color-bg-light: #F8FAFC;
+      --color-bg: #FFFFFF;
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text-dark);
+      background: var(--color-bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--color-ocean-deep) 0%, #041424 100%);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.3;
+      background-size: cover;
+      background-position: center;
+      filter: blur(1px);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(10, 37, 64, 0.7) 0%,
+        rgba(10, 37, 64, 0.85) 50%,
+        rgba(10, 37, 64, 0.95) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 32px;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: rgba(0, 212, 255, 0.15);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 24px;
+      color: var(--color-cyan);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 48px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      text-wrap: pretty;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 40px;
+      background: var(--color-tech-blue);
+      color: white;
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 16px rgba(46, 124, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #1E6CE5;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(46, 124, 246, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 16px 40px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 120px 32px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--color-tech-blue);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-wrap: balance;
+    }
+
+    .section-subtitle {
+      font-size: 20px;
+      color: var(--color-text-mid);
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto;
+      text-wrap: pretty;
+    }
+
+    /* Strategic Imperative */
+    .imperative {
+      background: var(--color-bg-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .stat-card {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-mono);
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 700;
+      color: var(--color-tech-blue);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .stat-label {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-text-dark);
+      margin-bottom: 8px;
+    }
+
+    .stat-desc {
+      font-size: 16px;
+      color: var(--color-text-mid);
+      line-height: 1.5;
+    }
+
+    /* Solution Section */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-top: 64px;
+    }
+
+    .solution-image {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(10, 37, 64, 0.2);
+    }
+
+    .solution-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .solution-content h3 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--color-ocean-deep);
+    }
+
+    .solution-content p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--color-text-mid);
+      margin-bottom: 24px;
+      text-wrap: pretty;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 32px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 18px;
+      color: var(--color-text-dark);
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: var(--color-tech-blue);
+      color: white;
+      border-radius: 50%;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    /* Advantages */
+    .advantages {
+      background: var(--color-ocean-deep);
+      color: white;
+    }
+
+    .advantages .section-label {
+      color: var(--color-cyan);
+    }
+
+    .advantages h2 {
+      color: white;
+    }
+
+    .advantages .section-subtitle {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .advantage-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 64px;
+    }
+
+    .advantage-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 40px 32px;
+      transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .advantage-card:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(0, 212, 255, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .advantage-icon {
+      font-size: 48px;
+      margin-bottom: 24px;
+      line-height: 1;
+    }
+
+    .advantage-card h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: white;
+    }
+
+    .advantage-card p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.75);
+      text-wrap: pretty;
+    }
+
+    /* Investment */
+    .investment {
+      background: var(--color-bg-light);
+    }
+
+    .investment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .investment-card {
+      background: white;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.08);
+    }
+
+    .investment-card h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      color: var(--color-ocean-deep);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .timeline-phase {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-tech-blue);
+      min-width: 80px;
+    }
+
+    .timeline-content h4 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--color-text-dark);
+    }
+
+    .timeline-content p {
+      font-size: 16px;
+      color: var(--color-text-mid);
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--color-ocean-deep) 0%, #041424 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .cta-section p {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 48px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 32px;
+      background: var(--color-bg-light);
+      text-align: center;
+      border-top: 1px solid #E5E7EB;
+    }
+
+    footer p {
+      font-size: 14px;
+      color: var(--color-text-mid);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .solution-grid,
+      .investment-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .advantage-cards {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 80px 24px;
+      }
+
+      .hero-content {
+        padding: 80px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1920&h=1080&fit=crop');"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">$100M Raise | Nation-First Infrastructure</div>
+      <h1>Israel's Sovereign AI Infrastructure</h1>
+      <p class="hero-subtitle">Nation-only underwater datacenter architecture designed for AI and robotic workloads. Complete digital sovereignty, military-grade security, Mediterranean deployment.</p>
+      <div class="cta-group">
+        <a href="#contact" class="btn-primary">Request Investment Deck</a>
+        <a href="#solution" class="btn-secondary">See Technology</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strategic Imperative -->
+  <section class="imperative">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">The Strategic Imperative</span>
+        <h2>National Data Sovereignty Cannot Wait</h2>
+        <p class="section-subtitle">Israel's most sensitive AI and robotic workloads run on foreign cloud infrastructure. This creates unacceptable strategic risk, dependency, and vulnerability.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">87%</div>
+          <div class="stat-label">Foreign Dependency</div>
+          <p class="stat-desc">Israeli AI workloads hosted on US cloud providers</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$2.4B</div>
+          <div class="stat-label">Annual Outflow</div>
+          <p class="stat-desc">Spent on foreign cloud infrastructure annually</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Zero</div>
+          <div class="stat-label">Sovereign Options</div>
+          <p class="stat-desc">Nation-controlled datacenters for classified AI workloads</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section class="solution">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">The Solution</span>
+        <h2>Underwater Sovereign Datacenters</h2>
+        <p class="section-subtitle">Purpose-built for AI and robotics. Secured by the Mediterranean. Owned by the nation.</p>
+      </div>
+
+      <div class="solution-grid">
+        <div class="solution-image">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop" alt="Underwater datacenter infrastructure">
+        </div>
+        <div class="solution-content">
+          <h3>Nation-First Architecture</h3>
+          <p>Governmental Underwater Datacenters (GUD) provides Israel with complete digital sovereignty through subsea infrastructure designed specifically for AI and robotic computational workloads.</p>
+          <p>Deployed 40-120 meters below the Mediterranean surface, our facilities leverage natural cooling, physical isolation, and unprecedented security to create the world's first nation-owned underwater computing infrastructure.</p>
+          <ul class="feature-list">
+            <li>100% Israeli-controlled infrastructure</li>
+            <li>Zero foreign surveillance exposure</li>
+            <li>Military-grade physical security</li>
+            <li>Natural cooling reduces costs 40%</li>
+            <li>Optimized for AI/ML training workloads</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages -->
+  <section class="advantages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Strategic Advantages</span>
+        <h2>Why Underwater. Why Now.</h2>
+        <p class="section-subtitle">Combining geopolitical necessity with technical superiority.</p>
+      </div>
+
+      <div class="advantage-cards">
+        <div class="advantage-card">
+          <div class="advantage-icon">🔒</div>
+          <h3>Absolute Security</h3>
+          <p>Physical isolation 100m underwater. Impossible to access without naval capabilities. Protected by Israeli territorial waters.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="advantage-icon">❄️</div>
+          <h3>Natural Cooling</h3>
+          <p>Mediterranean seawater provides constant 15°C cooling. 40% lower operating costs. Zero water consumption for HVAC.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="advantage-icon">⚡</div>
+          <h3>Energy Efficiency</h3>
+          <p>AI workloads optimized for underwater deployment. Direct renewable energy integration. PUE of 1.1 vs industry 1.6.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="advantage-icon">🛡️</div>
+          <h3>Disaster Resilience</h3>
+          <p>Protected from surface attacks, seismic activity, and climate events. Redundant subsea cable connections.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investment -->
+  <section class="investment">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">The Investment</span>
+        <h2>$100M to Deploy Phase One</h2>
+        <p class="section-subtitle">Strategic capital for critical national infrastructure. Clear path to deployment and returns.</p>
+      </div>
+
+      <div class="investment-grid">
+        <div class="investment-card">
+          <h3>Deployment Timeline</h3>
+          <div class="timeline-item">
+            <div class="timeline-phase">Phase 1</div>
+            <div class="timeline-content">
+              <h4>Engineering & Design (6 months)</h4>
+              <p>Detailed subsea facility engineering, permits, partnerships with Israeli defense contractors.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-phase">Phase 2</div>
+            <div class="timeline-content">
+              <h4>Construction (18 months)</h4>
+              <p>Modular datacenter fabrication, subsea deployment off Mediterranean coast, cable infrastructure.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-phase">Phase 3</div>
+            <div class="timeline-content">
+              <h4>Operations (Month 25+)</h4>
+              <p>Government contracts, AI training workloads, robotic control systems, full sovereignty.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="investment-card">
+          <h3>Capital Allocation</h3>
+          <div class="timeline-item">
+            <div class="timeline-phase">$45M</div>
+            <div class="timeline-content">
+              <h4>Infrastructure Build</h4>
+              <p>Subsea modules, server racks, cooling systems, power infrastructure, cable connections.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-phase">$25M</div>
+            <div class="timeline-content">
+              <h4>AI/Robotics Hardware</h4>
+              <p>GPUs, TPUs, specialized AI training chips, robotic control processors, networking.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-phase">$20M</div>
+            <div class="timeline-content">
+              <h4>Security & Operations</h4>
+              <p>Military-grade cybersecurity, physical monitoring, operational team, redundancy systems.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-phase">$10M</div>
+            <div class="timeline-content">
+              <h4>Regulatory & Reserves</h4>
+              <p>Government approvals, environmental compliance, working capital reserves.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <h2>Join Israel's Infrastructure Future</h2>
+      <p>This is a strategic investment in national digital sovereignty. For serious Israeli VCs and government tech investors only.</p>
+      <div class="cta-group">
+        <a href="mailto:investors@gud-infrastructure.co.il" class="btn-primary">Request Confidential Deck</a>
+        <a href="#" class="btn-secondary">Schedule Meeting</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Governmental Underwater Datacenters | Strategic Infrastructure for Israeli Sovereignty</p>
+    <p style="margin-top: 8px; font-size: 12px;">Confidential Investment Opportunity | Accredited Investors Only</p>
+  </footer>
+</body>
+</html>

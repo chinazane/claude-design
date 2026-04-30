@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Landscape & Nature Photography</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-primary: #2C5F4F;
+      --color-secondary: #8B7355;
+      --color-text-dark: #1A1A1A;
+      --color-text-mid: #6B7280;
+      --color-neutral-light: #F5F5F5;
+      --color-bg: #FFFFFF;
+
+      --font-display: 'Clash Display', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-accent: 'Space Grotesk', sans-serif;
+
+      --spacing-base: 8px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text-dark);
+      background: var(--color-bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-neutral-light);
+    }
+
+    .hero-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--color-text-mid);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent 50%, rgba(0,0,0,0.4));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .hero-name {
+      font-family: var(--font-accent);
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* Portfolio Grid */
+    .portfolio {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 120px 32px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 64px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      grid-auto-rows: 280px;
+    }
+
+    .grid-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--color-neutral-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+    }
+
+    .grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Create visual variety with different row heights */
+    .grid-item:nth-child(1) {
+      grid-row: span 1;
+    }
+
+    .grid-item:nth-child(2) {
+      grid-row: span 1;
+    }
+
+    .grid-item:nth-child(3) {
+      grid-row: span 1;
+    }
+
+    .grid-item:nth-child(4) {
+      grid-row: span 1;
+    }
+
+    .grid-item:nth-child(5) {
+      grid-row: span 1;
+    }
+
+    .grid-item:nth-child(6) {
+      grid-row: span 1;
+    }
+
+    .grid-item:nth-child(7) {
+      grid-row: span 1;
+    }
+
+    .grid-item:nth-child(8) {
+      grid-row: span 1;
+    }
+
+    .grid-item:nth-child(9) {
+      grid-row: span 1;
+    }
+
+    .grid-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      z-index: 1;
+    }
+
+    .grid-placeholder {
+      font-size: 16px;
+      color: var(--color-text-mid);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* About Section */
+    .about {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 96px;
+      align-items: center;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--color-neutral-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-mid);
+    }
+
+    .about-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .about-content p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--color-text-mid);
+      margin-bottom: 24px;
+      text-wrap: pretty;
+    }
+
+    /* Contact Section */
+    .contact {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 120px 32px;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+
+    .contact p {
+      font-size: 20px;
+      line-height: 1.7;
+      color: var(--color-text-mid);
+      margin-bottom: 48px;
+      text-wrap: pretty;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 16px 48px;
+      background: var(--color-primary);
+      color: white;
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .cta-button:hover {
+      background: var(--color-secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 32px;
+      text-align: center;
+      border-top: 1px solid #E5E7EB;
+    }
+
+    footer p {
+      font-size: 14px;
+      color: var(--color-text-mid);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .portfolio,
+      .about,
+      .contact {
+        padding: 80px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop'); background-size: cover; background-position: center;">
+    <div class="hero-overlay">
+      <h1 class="hero-name">Alex Rivers</h1>
+      <p class="hero-tagline">Landscape & Nature Photography</p>
+    </div>
+    <div class="scroll-indicator">Scroll</div>
+  </section>
+
+  <!-- Portfolio Grid -->
+  <section class="portfolio">
+    <h2 class="section-title">Selected Work</h2>
+    <div class="grid">
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop" alt="Mountain landscape at sunset">
+      </div>
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&h=600&fit=crop" alt="Forest trail in autumn">
+      </div>
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800&h=600&fit=crop" alt="Coastal sunset">
+      </div>
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=800&h=600&fit=crop" alt="Wildflower field">
+      </div>
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&h=600&fit=crop" alt="Misty forest">
+      </div>
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop" alt="Forest path">
+      </div>
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&h=600&fit=crop" alt="Mountain lake reflection">
+      </div>
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?w=800&h=600&fit=crop" alt="Waterfall in forest">
+      </div>
+      <div class="grid-item">
+        <img src="https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?w=800&h=600&fit=crop" alt="Desert landscape">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=750&fit=crop'); background-size: cover; background-position: center;"></div>
+    <div class="about-content">
+      <h2>About</h2>
+      <p>Based in the Pacific Northwest, I specialize in capturing the raw beauty of natural landscapes. From mountain peaks to coastal vistas, my work explores the relationship between light, terrain, and atmosphere.</p>
+      <p>My photography has been featured in National Geographic, Outdoor Photography Magazine, and galleries across the Pacific Northwest. Available for commissions, prints, and licensing.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <h2>Let's Work Together</h2>
+    <p>Interested in prints, licensing, or commissioned work? I'd love to hear from you.</p>
+    <a href="mailto:hello@alexrivers.com" class="cta-button">Get in Touch</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Alex Rivers Photography. All rights reserved.</p>
+  </footer>
+</body>
+</html>
